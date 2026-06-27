@@ -1,0 +1,278 @@
+.statsSection {
+  padding: 100px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.statsSection::before {
+  content: "";
+
+  position: absolute;
+
+  width: 600px;
+  height: 600px;
+
+  top: -250px;
+  right: -150px;
+
+  background: radial-gradient(
+    circle,
+    rgba(139,92,246,.15),
+    transparent 70%
+  );
+
+  filter: blur(120px);
+
+  pointer-events: none;
+}
+
+.header {
+  max-width: var(--max-width);
+  margin: 0 auto 60px;
+}
+
+.sectionLabel {
+  color: var(--secondary);
+
+  font-size: .85rem;
+
+  letter-spacing: 4px;
+
+  text-transform: uppercase;
+
+  font-weight: 600;
+}
+
+.title {
+  margin-top: 16px;
+
+  font-size: clamp(
+    2.5rem,
+    5vw,
+    4rem
+  );
+
+  line-height: 1.1;
+
+  font-weight: 800;
+
+  max-width: 900px;
+}
+
+.title span {
+  background: var(--gradient-text);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ==========================
+   GRID
+========================== */
+
+.statsGrid {
+  max-width: var(--max-width);
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fit,
+      minmax(250px,1fr)
+    );
+
+  gap: 24px;
+}
+
+/* ==========================
+   CARD
+========================== */
+
+.card {
+  position: relative;
+
+  min-height: 250px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 32px;
+
+  border-radius: var(--radius-lg);
+
+  background: rgba(255,255,255,.03);
+
+  border: var(--border);
+
+  backdrop-filter: blur(20px);
+
+  overflow: hidden;
+
+  transition: all .35s ease;
+}
+
+.card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    135deg,
+    rgba(139,92,246,.08),
+    rgba(6,182,212,.03)
+  );
+
+  opacity: 0;
+
+  transition: .3s ease;
+}
+
+.card::after {
+  content: "";
+
+  position: absolute;
+
+  width: 200px;
+  height: 200px;
+
+  top: -120px;
+  right: -120px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(139,92,246,.15),
+      transparent
+    );
+
+  filter: blur(40px);
+
+  opacity: 0;
+
+  transition: .4s ease;
+}
+
+.card:hover::before,
+.card:hover::after {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+
+  border-color:
+    rgba(139,92,246,.25);
+
+  box-shadow:
+    0 25px 60px rgba(0,0,0,.35);
+}
+
+/* ==========================
+   CONTENT
+========================== */
+
+.icon {
+  font-size: 2rem;
+
+  margin-bottom: 20px;
+
+  z-index: 2;
+}
+
+.value {
+  font-size: clamp(
+    2.8rem,
+    5vw,
+    4rem
+  );
+
+  font-weight: 900;
+
+  line-height: 1;
+
+  background: var(--gradient-text);
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  z-index: 2;
+}
+
+.label {
+  margin-top: 12px;
+
+  color: var(--muted);
+
+  font-size: .95rem;
+
+  line-height: 1.6;
+
+  letter-spacing: .5px;
+
+  z-index: 2;
+}
+
+/* ==========================
+   TABLET
+========================== */
+
+@media (max-width: 1024px) {
+
+  .statsSection {
+    padding: 90px 24px;
+  }
+
+  .card {
+    min-height: 220px;
+  }
+}
+
+/* ==========================
+   MOBILE
+========================== */
+
+@media (max-width: 768px) {
+
+  .statsSection {
+    padding: 80px 20px;
+  }
+
+  .header {
+    margin-bottom: 40px;
+  }
+
+  .card {
+    min-height: 200px;
+    padding: 28px;
+  }
+
+  .icon {
+    font-size: 1.8rem;
+  }
+}
+
+/* ==========================
+   SMALL MOBILE
+========================== */
+
+@media (max-width: 480px) {
+
+  .statsGrid {
+    gap: 16px;
+  }
+
+  .card {
+    min-height: 180px;
+    padding: 24px;
+  }
+
+  .label {
+    font-size: .9rem;
+  }
+}
