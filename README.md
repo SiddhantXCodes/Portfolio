@@ -1,36 +1,271 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Siddhant Mishra Portfolio
 
-## Getting Started
+A modern, responsive, and high-performance portfolio website built with **Next.js**, showcasing my projects, technical skills, internships, achievements, and professional journey as an Electronics & Communication Engineering graduate passionate about Software Development.
 
-First, run the development server:
+> **Live Demo:** https://siddhantmishra.vercel.app
+
+---
+
+## 📸 Preview
+
+> Add a screenshot or GIF of your portfolio here.
+
+![Portfolio Preview](preview.png)
+
+---
+
+# ✨ Features
+
+- 🎨 Modern and clean UI
+- 📱 Fully responsive design
+- ⚡ Fast performance with Next.js
+- 🌙 Dark mode support
+- 👨‍💻 About Me section
+- 🛠 Skills showcase
+- 📂 Featured projects
+- 💼 Experience timeline
+- 🎓 Education
+- 🏆 Achievements
+- 📜 Certifications
+- 📄 Resume download
+- 📬 Contact section
+- 🔍 SEO optimized
+- ♿ Accessible design
+- 🚀 Optimized for deployment
+
+---
+
+# 🛠 Tech Stack
+
+## Frontend
+
+- Next.js
+- React
+- TypeScript
+- HTML5
+- CSS3
+- JavaScript
+
+## Styling
+
+- CSS Modules
+- CSS Variables
+- Flexbox
+- CSS Grid
+
+## Development Tools
+
+- Visual Studio Code
+- Git
+- GitHub
+- npm
+
+## Deployment
+
+- Vercel
+
+---
+
+# 📂 Project Structure
+
+```text
+portfolio/
+├── public/
+│   ├── images/
+│   ├── icons/
+│   └── resume/
+│
+├── src/
+│   ├── app/
+│   ├── components/
+│   ├── sections/
+│   ├── styles/
+│   ├── hooks/
+│   ├── utils/
+│   └── assets/
+│
+├── package.json
+├── tsconfig.json
+├── next.config.ts
+└── README.md
+```
+
+---
+
+# 🚀 Getting Started
+
+## Clone the repository
+
+```bash
+git clone https://github.com/sidhantxcodes/portfolio.git
+```
+
+## Navigate to the project
+
+```bash
+cd portfolio
+```
+
+## Install dependencies
+
+```bash
+npm install
+```
+
+## Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open your browser and visit:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+# 📦 Build for Production
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Start the production server:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm start
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+# 📜 Available Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Run development server
+
+```bash
+npm run dev
+```
+
+### Build project
+
+```bash
+npm run build
+```
+
+### Start production server
+
+```bash
+npm start
+```
+
+### Run ESLint
+
+```bash
+npm run lint
+```
+
+---
+
+# 📑 Website Sections
+
+- 🏠 Hero
+- 👤 About
+- 💻 Skills
+- 🚀 Projects
+- 💼 Experience
+- 🎓 Education
+- 🏆 Achievements
+- 📜 Certifications
+- 📄 Resume
+- 📬 Contact
+- 🔗 Footer
+
+---
+
+# ⚡ Performance
+
+- SEO Friendly
+- Mobile First
+- Optimized Images
+- Fast Loading
+- Reusable Components
+- Responsive Layout
+- Clean Code Structure
+
+---
+
+# 🌐 Browser Support
+
+- Google Chrome
+- Microsoft Edge
+- Mozilla Firefox
+- Safari
+- Brave
+
+---
+
+# 📈 Lighthouse Goals
+
+| Category | Score |
+|----------|:-----:|
+| Performance | 95+ |
+| Accessibility | 95+ |
+| Best Practices | 100 |
+| SEO | 100 |
+
+---
+
+# 🤝 Contributing
+
+This repository is intended to showcase my personal portfolio.
+
+Suggestions and issue reports are welcome. However, please do not copy, redistribute, or reuse the design, branding, or content without prior permission.
+
+---
+
+# ⭐ Support
+
+If you like this project, consider giving it a ⭐ on GitHub.
+
+---
+
+# 👨‍💻 Author
+
+**Siddhant Mishra**
+
+- GitHub: https://github.com/siddhantxcodes
+- LinkedIn: https://linkedin.com/in/siddhantmishrapro
+- Portfolio: https://siddhantmishra.vercel.app
+- Email: siddhantmishra.pro@gmail.com
+
+---
+
+# 📄 License
+
+**All Rights Reserved**
+
+Copyright © 2026 Siddhant Mishra.
+
+This repository is publicly available for viewing and learning purposes only.
+
+You may **not** copy, modify, redistribute, republish, or use any part of this project, including its source code, design, branding, images, or content, without explicit written permission from the author.
+
+See the `LICENSE` file for more details.
+
+---
+
+## 🙏 Acknowledgements
+
+Built with:
+
+- Next.js
+- React
+- TypeScript
+- Vercel
+- GitHub
+
+---
+
+⭐ Thank you for visiting this repository!
