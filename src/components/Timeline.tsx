@@ -1,80 +1,94 @@
 "use client";
 
+import { Clock } from "lucide-react";
 import { motion } from "framer-motion";
-import { BookOpen, Award, Droplets, Landmark, GraduationCap, Rocket, Sparkles } from "lucide-react";
-import SectionHeading from "@/components/SectionHeading";
 
-const timeline = [
-  { date: "2018 – 2020", icon: BookOpen, title: "Class 12 (ISC)", subtitle: "PCM · 80%", description: "Higher secondary with Physics, Chemistry & Mathematics.", side: "left" },
-  { date: "Aug 2022", icon: Award, title: "Smart India Hackathon", subtitle: "National Winner", description: "Won SIH by building a solution for the Central Ground Water Board.", side: "right" },
-  { date: "Jan 2024", icon: Droplets, title: "CGWB Internship", subtitle: "Web Developer", description: "Built OASIS-G — a GIS platform for groundwater visualization.", side: "left" },
-  { date: "Apr 2024", icon: Landmark, title: "MHUA Internship", subtitle: "Research Intern", description: "Worked on Mission Amrit Sarovar water-body research & analytics.", side: "right" },
-  { date: "Jul 2024", icon: GraduationCap, title: "B.Tech Graduation", subtitle: "BIET Jhansi", description: "Completed Electronics & Communication Engineering.", side: "left" },
-  { date: "May 2025", icon: Rocket, title: "GovtJobsNotice", subtitle: "Founder & Developer", description: "Launched a government jobs & examination portal.", side: "right" },
-  { date: "2026+", icon: Sparkles, title: "Next Destination", subtitle: "Open to Opportunities", future: true, description: "Seeking Software Engineering, Full-Stack & Product roles.", side: "left" },
+const events = [
+  {
+    date: "2018 – 2020",
+    title: "Class 12 (ISC) — PCM",
+    body: "Higher secondary with Physics, Chemistry & Mathematics · 80%.",
+  },
+  {
+    date: "Aug 2022",
+    title: "Won Smart India Hackathon",
+    body: "National winner building a solution for the Central Ground Water Board.",
+  },
+  {
+    date: "Jan 2024",
+    title: "Shipped OASIS-G at CGWB",
+    body: "GIS platform for groundwater visualization and analytics.",
+  },
+  {
+    date: "Apr 2024",
+    title: "Research at MoHUA",
+    body: "Water-body research & analytics internship at the Ministry of Housing & Urban Affairs.",
+  },
+  {
+    date: "Jul 2024",
+    title: "Graduated & started Dunitelabs",
+    body: "Completed B.Tech ECE @ BIET and began building Dunitelabs — a product studio shipping apps & sites.",
+  },
+  {
+    date: "2025",
+    title: "GovtJobsNotice",
+    body: "Fully automated government jobs & exam updates portal — crawls and publishes notifications, admit cards and results on its own.",
+  },
+  {
+    date: "2025",
+    title: "SpeedMathsPro",
+    body: "Speed practice for math calculations across various domains — live exam mode and general growth tracking.",
+  },
+  {
+    date: "2025",
+    title: "Gauva Music Player",
+    body: "A unique offline music player: bring your own music and get auto thumbnail & metadata fetch, playlists, and recommendations from your device library — a Spotify-like experience with your own music.",
+  },
+  {
+    date: "2026 +",
+    title: "What's next",
+    body: "Seeking Software Engineering, Full-Stack & Product roles in impactful teams.",
+  },
 ];
 
 export default function Timeline() {
   return (
-    <section id="timeline" className="section">
-      <div className="shell">
-        <SectionHeading
-          eyebrow="Experience"
-          title={
-            <>
-              The road I&apos;m{" "}
-              <span className="gradient-text">building.</span>
-            </>
-          }
-          subtitle="Every milestone has shaped how I engineer products today. This journey is still in progress."
-        />
+    <div className="shell">
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="flex items-center justify-between"
+      >
+        <h2 className="text-2xl font-semibold text-[var(--text)]">Timeline</h2>
+        <span className="font-mono text-sm text-[var(--muted-2)]">life so far</span>
+      </motion.div>
 
-        <div className="relative mx-auto mt-16 max-w-4xl">
-          <div className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-[var(--primary)] to-[var(--accent)] md:left-1/2 md:-translate-x-1/2" />
-
-          <div className="space-y-8">
-            {timeline.map((item, i) => (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.6, delay: i * 0.05 }}
-                className={`relative pl-12 md:pl-0 ${
-                  item.side === "left" ? "md:pr-[calc(50%+2rem)]" : "md:pl-[calc(50%+2rem)]"
-                }`}
-              >
-                <span
-                  className={`absolute left-4 top-1 grid h-9 w-9 -translate-x-1/2 place-items-center rounded-full border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--accent)] md:left-1/2 ${
-                    item.future ? "shadow-[0_0_18px_rgba(52,211,153,0.45)]" : ""
-                  }`}
-                >
-                  <item.icon size={16} />
-                </span>
-
-                <div
-                  className={`card p-6 ${
-                    item.future ? "border-[var(--secondary)] bg-[var(--accent-soft)]" : ""
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-xs text-[var(--muted-2)]">{item.date}</span>
-                    {item.future && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--secondary)]/15 px-2.5 py-0.5 text-xs font-semibold text-[var(--secondary)]">
-                        <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-[var(--secondary)]" />
-                        In progress
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="mt-2 text-lg font-bold text-[var(--text)]">{item.title}</h3>
-                  <p className="text-sm font-medium text-[var(--accent)]">{item.subtitle}</p>
-                  <p className="mt-2 text-sm text-[var(--muted)]">{item.description}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+      <div className="relative mt-8 pl-8">
+        <span className="absolute left-3 top-2 bottom-2 w-px bg-[var(--border-strong)]" />
+        <div className="space-y-8">
+          {events.map((e, i) => (
+            <motion.div
+              key={e.title}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, ease: "easeOut", delay: i * 0.06 }}
+              className="relative"
+            >
+              <span className="absolute -left-8 top-1 grid h-6 w-6 place-items-center rounded-full border border-[var(--border-strong)] bg-[var(--background)]">
+                <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+              </span>
+              <p className="font-mono text-xs uppercase tracking-wide text-[var(--accent)]">
+                {e.date}
+              </p>
+              <h3 className="mt-1 font-semibold text-[var(--text)]">{e.title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--muted)]">{e.body}</p>
+            </motion.div>
+          ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }

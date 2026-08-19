@@ -12,7 +12,7 @@ const stats = [
 
 export default function Stats() {
   return (
-    <section className="border-y border-[var(--border)] bg-[var(--bg-soft)]">
+    <section>
       <div className="shell grid grid-cols-2 gap-px overflow-hidden lg:grid-cols-4">
         {stats.map((item, i) => (
           <motion.div
@@ -21,7 +21,7 @@ export default function Stats() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.6, delay: i * 0.08 }}
-            className="group flex flex-col items-center gap-3 px-6 py-12 text-center"
+            className="group flex flex-col items-center gap-3 px-6 py-8 text-center"
           >
             <span className="icon-tile transition-colors group-hover:bg-[var(--accent-soft)]">
               <item.icon size={20} />

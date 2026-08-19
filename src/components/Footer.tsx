@@ -3,28 +3,19 @@
 import { ArrowUp } from "lucide-react";
 import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/icons";
 
-const navLinks = [
-  { label: "Home", href: "#home" },
-  { label: "Projects", href: "#projects" },
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#timeline" },
-  { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
-];
-
 const socials = [
-  { icon: GithubIcon, label: "GitHub", href: "https://github.com" },
-  { icon: LinkedinIcon, label: "LinkedIn", href: "https://linkedin.com" },
+  { icon: GithubIcon, label: "GitHub", href: "https://github.com/SiddhantXCodes" },
+  { icon: LinkedinIcon, label: "LinkedIn", href: "https://www.linkedin.com/in/siddhantmishrapro/" },
   { icon: TwitterIcon, label: "Twitter", href: "https://twitter.com" },
 ];
 
 export default function Footer() {
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--background)]">
-      <div className="shell py-14">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="shell py-10">
+        <div className="grid gap-8 md:grid-cols-[1.4fr_1fr]">
           <div>
-            <a href="#home" className="flex items-center gap-2.5">
+            <a href="#readme" className="flex items-center gap-2.5">
               <span className="grid h-9 w-9 place-items-center rounded-lg bg-[var(--gradient)] font-mono text-sm font-bold text-white">
                 SM
               </span>
@@ -54,33 +45,15 @@ export default function Footer() {
 
           <div>
             <h4 className="text-sm font-semibold uppercase tracking-wider text-[var(--text)]">
-              Navigation
-            </h4>
-            <ul className="mt-4 space-y-2.5">
-              {navLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-sm text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-[var(--text)]">
               Get in touch
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm text-[var(--muted)]">
               <li>
-                <a href="mailto:siddhant@email.com" className="transition-colors hover:text-[var(--accent)]">
-                  siddhant@email.com
+                <a href="mailto:siddhantmishra.pro@gmail.com" className="transition-colors hover:text-[var(--accent)]">
+                  siddhantmishra.pro@gmail.com
                 </a>
               </li>
-              <li>Jhansi, India</li>
+              <li>UP, India</li>
               <li className="inline-flex items-center gap-2">
                 <span className="pulse-dot h-2 w-2 rounded-full bg-[var(--secondary)]" />
                 Available for work

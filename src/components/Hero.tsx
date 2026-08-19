@@ -7,18 +7,15 @@ import { GithubIcon, LinkedinIcon } from "@/components/icons";
 
 export default function Hero() {
   return (
-    <section
-      id="home"
-      className="relative flex min-h-screen items-center pt-28 pb-20"
-    >
-      <div className="shell grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
+    <section className="relative py-0">
+      <div className="shell grid w-full items-stretch gap-10 lg:grid-cols-[1.05fr_0.95fr]">
         {/* LEFT */}
-        <div>
+        <div className="flex flex-col gap-5">
           <motion.span
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="eyebrow"
+            className="eyebrow w-fit"
           >
             Available for new opportunities
           </motion.span>
@@ -27,27 +24,39 @@ export default function Hero() {
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.06 }}
-            className="mt-6 text-5xl font-semibold leading-[1.05] tracking-tight text-[var(--text)] sm:text-6xl lg:text-7xl"
+            className="text-3xl font-semibold leading-[1.05] tracking-tight text-[var(--text)] sm:text-4xl lg:text-5xl"
           >
-            Siddhant
-            <br />
-            Mishra
+            Siddhant Mishra
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.14 }}
-            className="mt-5 font-mono text-base text-[var(--muted)] sm:text-lg"
+            className="font-mono text-sm text-[var(--muted)] sm:text-base"
           >
             Full-Stack Developer &amp; Flutter Specialist
           </motion.p>
 
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              ["Next.js", "16", "var(--gh-green)"],
+              ["React", "19", "var(--gh-green)"],
+              ["TypeScript", "✓", "#3178c6"],
+              ["License", "MIT", "var(--muted-2)"],
+            ].map(([l, v, c]) => (
+              <span key={l} className="inline-flex overflow-hidden rounded text-[0.62rem] font-mono">
+                <span className="bg-[#30363d] px-1.5 py-0.5 text-[var(--muted)]">{l}</span>
+                <span className="px-1.5 py-0.5 text-white" style={{ background: c }}>{v}</span>
+              </span>
+            ))}
+          </div>
+
           <motion.p
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.22 }}
-            className="mt-5 max-w-xl text-lg leading-relaxed text-[var(--muted)]"
+            transition={{ duration: 0.7, delay: 0.18 }}
+            className="max-w-xl text-base leading-relaxed text-[var(--muted)]"
           >
             I build scalable web applications, cross-platform mobile products,
             and dependable government technology solutions.
@@ -56,8 +65,8 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="mt-9 flex flex-wrap gap-4"
+            transition={{ duration: 0.7, delay: 0.26 }}
+            className="flex flex-wrap gap-4 pt-1"
           >
             <a href="#projects" className="btn btn-primary">
               View Projects
@@ -77,8 +86,8 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            className="mt-10 flex items-center gap-3"
+            transition={{ duration: 0.7, delay: 0.36 }}
+            className="flex items-center gap-3 pt-1"
           >
             <span className="text-xs uppercase tracking-widest text-[var(--muted-2)]">
               Connect
@@ -86,7 +95,7 @@ export default function Hero() {
             <span className="h-px w-8 bg-[var(--border-strong)]" />
             <div className="flex gap-2">
               {[
-                { icon: GithubIcon, href: "https://github.com", label: "GitHub" },
+                { icon: GithubIcon, href: "https://github.com/SiddhantXCodes", label: "GitHub" },
                 { icon: LinkedinIcon, href: "https://linkedin.com", label: "LinkedIn" },
                 { icon: Mail, href: "mailto:siddhant@email.com", label: "Email" },
               ].map(({ icon: Icon, href, label }) => (
@@ -110,10 +119,10 @@ export default function Hero() {
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto w-full max-w-sm"
+          className="relative mx-auto flex w-full max-w-sm flex-col"
         >
-          <div className="card overflow-hidden p-2">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
+          <div className="card flex-1 overflow-hidden p-2">
+            <div className="relative h-full min-h-[300px] overflow-hidden rounded-xl">
               <Image
                 src="/profile.jpg"
                 alt="Siddhant Mishra"
@@ -126,12 +135,8 @@ export default function Hero() {
 
           <div className="mt-4 flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4">
             <div>
-              <p className="text-sm font-medium text-[var(--text)]">
-                Siddhant Mishra
-              </p>
-              <p className="font-mono text-xs text-[var(--muted-2)]">
-                Based in Jhansi, IN
-              </p>
+              <p className="text-sm font-medium text-[var(--text)]">Siddhant Mishra</p>
+              <p className="font-mono text-xs text-[var(--muted-2)]">Based in Jhansi, IN</p>
             </div>
             <span className="inline-flex items-center gap-2 text-xs text-[var(--muted)]">
               <span className="pulse-dot h-2 w-2 rounded-full bg-[var(--secondary)]" />

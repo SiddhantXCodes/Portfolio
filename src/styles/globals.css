@@ -6,7 +6,7 @@
   --color-surface: #121217;
   --color-surface-2: #16161c;
   --color-surface-3: #1c1c24;
-  --color-accent: #6e8bff;
+  --color-accent: #3fb950;
   --color-ink: #f2f2f3;
   --color-muted: #9a9aa3;
   --color-muted-2: #6b6b73;
@@ -22,15 +22,22 @@
     --surface-2: #16161c;
     --surface-3: #1c1c24;
 
-    --accent: #6e8bff;
-    --accent-soft: rgba(110, 139, 255, 0.12);
-    --accent-line: rgba(110, 139, 255, 0.35);
+    --accent: #3fb950;
+    --accent-soft: rgba(63, 185, 80, 0.14);
+    --accent-line: rgba(63, 185, 80, 0.35);
 
-    --primary: #6e8bff;
-    --primary-soft: rgba(110, 139, 255, 0.12);
+    --primary: #3fb950;
+    --primary-soft: rgba(63, 185, 80, 0.14);
     --secondary: #34d399;
     --secondary-soft: rgba(52, 211, 153, 0.12);
-    --gradient: linear-gradient(135deg, #6e8bff, #8aa1ff);
+    --gradient: linear-gradient(135deg, #3fb950, #56d364);
+
+    --gh-green: #2da44e;
+    --gh-green-hover: #2c974b;
+    --gh-open: #1f883d;
+    --gh-open-soft: rgba(31, 136, 61, 0.15);
+    --gh-purple: #8250df;
+    --gh-purple-soft: rgba(130, 80, 223, 0.15);
 
     --text: #f2f2f3;
     --muted: #9a9aa3;
@@ -40,8 +47,8 @@
     --border-strong: rgba(255, 255, 255, 0.15);
 
     --max-width: 1120px;
-    --section-padding: 120px;
-    --section-padding-mobile: 84px;
+    --section-padding: 0px;
+    --section-padding-mobile: 0px;
 
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-md: 0 18px 40px rgba(0, 0, 0, 0.35);
@@ -140,7 +147,7 @@
     inset: 0;
     z-index: -1;
     background:
-      radial-gradient(70% 50% at 50% -10%, rgba(110, 139, 255, 0.06), transparent 60%),
+      radial-gradient(70% 50% at 50% -10%, rgba(63, 185, 80, 0.06), transparent 60%),
       var(--background);
   }
 
@@ -198,11 +205,11 @@
   }
   .btn-primary {
     background: var(--accent);
-    color: #0b0b0d;
+    color: #fff;
     font-weight: 600;
   }
   .btn-primary:hover {
-    background: #8aa1ff;
+    background: #56d364;
   }
   .btn-ghost {
     background: transparent;
@@ -228,9 +235,9 @@
   .chip {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    font-size: 0.78rem;
+    gap: 4px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
     font-family: var(--font-geist-mono), monospace;
     color: var(--muted);
     background: transparent;
@@ -241,6 +248,51 @@
   .chip:hover {
     color: var(--text);
     border-color: var(--accent-line);
+  }
+
+  .gh-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--surface-2);
+    font-size: 0.8rem;
+    color: var(--text);
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .gh-btn-ghost:hover {
+    border-color: var(--accent-line);
+    background: var(--surface-3);
+  }
+  .gh-btn-green {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 6px;
+    background: var(--gh-green);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .gh-btn-green:hover {
+    background: var(--gh-green-hover);
+  }
+  .codeblock {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    overflow-x: auto;
   }
 
   .divider {
