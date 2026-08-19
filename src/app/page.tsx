@@ -11,17 +11,17 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <>
+    <main className="relative">
       <Navbar />
       <Hero />
       <Stats />
-      <Projects/>
-      <About/>
-      <Timeline/>
-      <Achievements/>
-      <Skills/>
-      <Contact/>
-      <Footer/>
-    </>
+      <Projects />
+      <About />
+      <Timeline />
+      <Achievements />
+      <Skills />
+      <Contact />
+      <Footer />
+    </main>
   );
 }

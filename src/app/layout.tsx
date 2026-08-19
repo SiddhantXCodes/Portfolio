@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "@/styles/globals.css";
+import ScrollProgress from "@/components/ScrollProgress";
+import BackToTop from "@/components/BackToTop";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,29 +15,21 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Siddhant Mishra | Full Stack Developer",
+  title: "Siddhant Mishra — Full-Stack Developer",
   description:
-    "Full Stack Developer, Flutter Developer and Smart India Hackathon Winner building scalable web applications, mobile apps and government technology solutions.",
-
+    "Full-Stack Developer & Flutter specialist building scalable web apps, mobile products, and government technology solutions. Smart India Hackathon National Winner.",
   keywords: [
     "Siddhant Mishra",
     "Full Stack Developer",
     "React Developer",
     "Next.js Developer",
     "Flutter Developer",
-    "Web Developer",
     "Smart India Hackathon Winner",
     "Portfolio",
   ],
-
-  authors: [
-    {
-      name: "Siddhant Mishra",
-    },
-  ],
-
+  authors: [{ name: "Siddhant Mishra" }],
   openGraph: {
-    title: "Siddhant Mishra | Full Stack Developer",
+    title: "Siddhant Mishra — Full-Stack Developer",
     description:
       "Portfolio showcasing projects, internships, achievements and technical expertise.",
     type: "website",
@@ -50,13 +44,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`
-        ${geistSans.variable}
-        ${geistMono.variable}
-      `}
+      className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <body>
+        <div className="bg-ambient" aria-hidden />
+        <ScrollProgress />
         {children}
+        <BackToTop />
       </body>
     </html>
   );

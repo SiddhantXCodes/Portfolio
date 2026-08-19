@@ -1,173 +1,78 @@
-import styles from "@/styles/modules/Timeline.module.css";
+"use client";
+
+import { motion } from "framer-motion";
+import { BookOpen, Award, Droplets, Landmark, GraduationCap, Rocket, Sparkles } from "lucide-react";
+import SectionHeading from "@/components/SectionHeading";
 
 const timeline = [
-  {
-    date: "2018 - 2020",
-    icon: "📖",
-    title: "Class 10 (ICSE)",
-    subtitle: "90%",
-    side: "right",
-    road: 0,
-    description:
-      "Completed secondary education and discovered my passion for technology.",
-  },
-  {
-    date: "2020 - 2022",
-    icon: "📚",
-    title: "Class 12 (ISC)",
-    subtitle: "80%",
-    side: "left",
-    road: 15,
-    description:
-      "Completed higher secondary education with PCM.",
-  },
-  {
-    date: "Aug 2022",
-    icon: "🏆",
-    title: "Smart India Hackathon",
-    subtitle: "National Winner",
-    side: "right",
-    road: 25,
-    description:
-      "Won Smart India Hackathon and developed a solution for CGWB.",
-  },
-  {
-    date: "Jan 2024",
-    icon: "💧",
-    title: "CGWB Internship",
-    subtitle: "Web Developer",
-    side: "left",
-    road: 42,
-    description:
-      "Built OASIS-G GIS platform for groundwater visualization.",
-  },
-  {
-    date: "Apr 2024",
-    icon: "🏛️",
-    title: "MHUA Internship",
-    subtitle: "Mission Amrit Sarovar",
-    side: "right",
-    road: 54,
-    description:
-      "Worked on water body research and analytics.",
-  },
-  {
-    date: "Jul 2024",
-    icon: "🎓",
-    title: "B.Tech Graduation",
-    subtitle: "BIET Jhansi",
-    side: "left",
-    road: 69,
-    description:
-      "Completed Electronics & Communication Engineering.",
-  },
-  {
-    date: "May 2025",
-    icon: "🚀",
-    title: "GovtJobsNotice",
-    subtitle: "Founder & Developer",
-    side: "right",
-    road: 78,
-    description:
-      "Started building a government jobs and examination portal.",
-  },
-  {
-    date: "2026+",
-    icon: "🚀",
-    title: "Next Destination",
-    subtitle: "Open To Opportunities",
-    side: "left",
-    road: 88,
-    future: true,
-    description:
-      "Seeking Software Engineering, Full Stack Development, Product Development and Technology roles.",
-  },
+  { date: "2018 – 2020", icon: BookOpen, title: "Class 12 (ISC)", subtitle: "PCM · 80%", description: "Higher secondary with Physics, Chemistry & Mathematics.", side: "left" },
+  { date: "Aug 2022", icon: Award, title: "Smart India Hackathon", subtitle: "National Winner", description: "Won SIH by building a solution for the Central Ground Water Board.", side: "right" },
+  { date: "Jan 2024", icon: Droplets, title: "CGWB Internship", subtitle: "Web Developer", description: "Built OASIS-G — a GIS platform for groundwater visualization.", side: "left" },
+  { date: "Apr 2024", icon: Landmark, title: "MHUA Internship", subtitle: "Research Intern", description: "Worked on Mission Amrit Sarovar water-body research & analytics.", side: "right" },
+  { date: "Jul 2024", icon: GraduationCap, title: "B.Tech Graduation", subtitle: "BIET Jhansi", description: "Completed Electronics & Communication Engineering.", side: "left" },
+  { date: "May 2025", icon: Rocket, title: "GovtJobsNotice", subtitle: "Founder & Developer", description: "Launched a government jobs & examination portal.", side: "right" },
+  { date: "2026+", icon: Sparkles, title: "Next Destination", subtitle: "Open to Opportunities", future: true, description: "Seeking Software Engineering, Full-Stack & Product roles.", side: "left" },
 ];
 
 export default function Timeline() {
   return (
-    <section id="timeline" className={styles.timeline}>
-      <div className={styles.container}>
-        <div className={styles.intro}>
-          <span className={styles.label}>MY JOURNEY</span>
+    <section id="timeline" className="section">
+      <div className="shell">
+        <SectionHeading
+          eyebrow="Experience"
+          title={
+            <>
+              The road I&apos;m{" "}
+              <span className="gradient-text">building.</span>
+            </>
+          }
+          subtitle="Every milestone has shaped how I engineer products today. This journey is still in progress."
+        />
 
-          <h2 className={styles.heading}>
-            The Road
-          
-            I'm Building
-          </h2>
+        <div className="relative mx-auto mt-16 max-w-4xl">
+          <div className="absolute left-4 top-0 h-full w-px bg-gradient-to-b from-[var(--primary)] to-[var(--accent)] md:left-1/2 md:-translate-x-1/2" />
 
-          <p className={styles.description}>
-            Every milestone has shaped me into the developer and
-            problem solver I am today. This journey is still in
-            progress.
-          </p>
-        </div>
-
-        <div className={styles.roadContainer}>
-          <svg
-            className={styles.road}
-            viewBox="0 0 400 2200"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="
-                M200 0
-                C340 180 40 350 200 550
-                C360 760 40 950 200 1150
-                C350 1350 60 1550 200 1750
-                C340 1950 120 2100 200 2200
-              "
-            />
-          </svg>
-
-          {timeline.map((item, index) => (
-            <div
-              key={index}
-              className={`
-                ${styles.milestone}
-                ${styles[item.side]}
-                ${item.future ? styles.futureMilestone : ""}
-              `}
-              style={{
-                top: `${item.road}%`,
-              }}
-            >
-              <div
-                className={`
-                  ${styles.card}
-                  ${item.future ? styles.futureCard : ""}
-                `}
+          <div className="space-y-8">
+            {timeline.map((item, i) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.6, delay: i * 0.05 }}
+                className={`relative pl-12 md:pl-0 ${
+                  item.side === "left" ? "md:pr-[calc(50%+2rem)]" : "md:pl-[calc(50%+2rem)]"
+                }`}
               >
-                <span className={styles.date}>
-                  {item.date}
+                <span
+                  className={`absolute left-4 top-1 grid h-9 w-9 -translate-x-1/2 place-items-center rounded-full border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--accent)] md:left-1/2 ${
+                    item.future ? "shadow-[0_0_18px_rgba(52,211,153,0.45)]" : ""
+                  }`}
+                >
+                  <item.icon size={16} />
                 </span>
 
-                <h3>{item.title}</h3>
-
-                <h4>{item.subtitle}</h4>
-
-                <p>{item.description}</p>
-
-                {item.future && (
-                  <div className={styles.progress}>
-                    ● IN PROGRESS
-                  </div>
-                )}
-
                 <div
-                  className={`
-                    ${styles.icon}
-                    ${item.future ? styles.futureIcon : ""}
-                  `}
+                  className={`card p-6 ${
+                    item.future ? "border-[var(--secondary)] bg-[var(--accent-soft)]" : ""
+                  }`}
                 >
-                  {item.icon}
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-mono text-xs text-[var(--muted-2)]">{item.date}</span>
+                    {item.future && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--secondary)]/15 px-2.5 py-0.5 text-xs font-semibold text-[var(--secondary)]">
+                        <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-[var(--secondary)]" />
+                        In progress
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="mt-2 text-lg font-bold text-[var(--text)]">{item.title}</h3>
+                  <p className="text-sm font-medium text-[var(--accent)]">{item.subtitle}</p>
+                  <p className="mt-2 text-sm text-[var(--muted)]">{item.description}</p>
                 </div>
-              </div>
-
-              <div className={styles.marker}></div>
-            </div>
-          ))}
+              </motion.div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
