@@ -1,23 +1,29 @@
 "use client";
 
-import { useEffect, useState, type ComponentType, type ReactNode } from "react";
-import {
-  Star, GitFork, GitBranch, Eye, Code2, ChevronDown,
-  FileText, Clock, FolderGit2,
-} from "lucide-react";
+import { useEffect, useState } from "react";
 import { GithubIcon } from "@/components/icons";
+import FloatingNav from "@/components/FloatingNav";
+import {
+  Star,
+  GitFork,
+  GitBranch,
+  Eye,
+  Download,
+  FileText,
+  Clock,
+  FolderGit2,
+} from "lucide-react";
+import { type ReactNode } from "react";
 
-type IconType = ComponentType<{ size?: number; className?: string }>;
-
-const repoNav = [
-  { id: "readme", label: "README.md", icon: FileText },
-  { id: "stats", label: "stats.md", icon: FileText },
-  { id: "about", label: "about.md", icon: FileText },
-  { id: "experience", label: "timeline", icon: Clock },
-  { id: "projects", label: "projects", icon: FolderGit2 },
-  { id: "achievements", label: "achievements.md", icon: FileText },
-  { id: "skills", label: "skills.md", icon: FileText },
-  { id: "contact", label: "contact.md", icon: FileText },
+const nav = [
+  { id: "readme", label: "Home", icon: FileText },
+  { id: "stats", label: "Stats", icon: FileText },
+  { id: "about", label: "About", icon: FileText },
+  { id: "experience", label: "Timeline", icon: Clock },
+  { id: "projects", label: "Projects", icon: FolderGit2 },
+  { id: "achievements", label: "Achievements", icon: FileText },
+  { id: "skills", label: "Skills", icon: FileText },
+  { id: "contact", label: "Contact", icon: FileText },
 ];
 
 export default function RepoChrome({ children }: { children: ReactNode }) {
@@ -32,37 +38,17 @@ export default function RepoChrome({ children }: { children: ReactNode }) {
       },
       { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
     );
-    repoNav.forEach((n) => {
+    nav.forEach((n) => {
       const el = document.getElementById(n.id);
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
   }, []);
 
-  const renderNav = (horizontal = false) =>
-    repoNav.map((item) => {
-      const Icon = item.icon as IconType;
-      const isActive = active === item.id;
-      return (
-        <a
-          key={item.id}
-          href={`#${item.id}`}
-          className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors ${
-            horizontal ? "whitespace-nowrap" : ""
-          } ${
-            isActive
-              ? "bg-white/[0.06] text-[var(--text)]"
-              : "text-[var(--muted)] hover:bg-white/[0.03] hover:text-[var(--text)]"
-          }`}
-        >
-          <Icon
-            size={15}
-            className={isActive ? "text-[var(--accent)]" : "text-[var(--muted-2)]"}
-          />
-          <span className="font-mono text-[0.8rem]">{item.label}</span>
-        </a>
-      );
-    });
+  const go = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <div className="min-h-screen">
@@ -73,10 +59,13 @@ export default function RepoChrome({ children }: { children: ReactNode }) {
             siddhant
           </a>
           <span className="text-[var(--muted-2)]">/</span>
-          <a href="#readme" className="text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)]">
+          <a
+            href="#readme"
+            className="text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)]"
+          >
             portfolio
           </a>
-          <span className="rounded-full border border-[var(--border-strong)] px-2 py-0.5 text-[0.62rem] uppercase tracking-wide text-[var(--muted-2)]">
+          <span className="hidden rounded-full border border-[var(--border-strong)] px-2 py-0.5 text-[0.62rem] uppercase tracking-wide text-[var(--muted-2)] sm:inline-flex">
             Public
           </span>
           <span className="ml-1 hidden items-center gap-1.5 rounded-full border border-[var(--border-strong)] px-2.5 py-1 text-xs text-[var(--muted)] sm:flex">
@@ -90,31 +79,57 @@ export default function RepoChrome({ children }: { children: ReactNode }) {
             <button className="gh-btn-ghost hidden md:inline-flex">
               <GitFork size={14} /> Fork <b className="ml-1 text-[var(--text)]">12</b>
             </button>
-            <button className="gh-btn-ghost">
+            <button className="gh-btn-ghost hidden sm:inline-flex">
               <Star size={14} /> Star <b className="ml-1 text-[var(--text)]">48</b>
             </button>
-            <button className="gh-btn-green">
-              <Code2 size={14} /> Code <ChevronDown size={12} />
-            </button>
+            <a
+              href="/siddhant_resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="gh-btn-green inline-flex"
+            >
+              <Download size={14} /> Resume
+            </a>
           </div>
-        </div>
-
-        <div className="shell border-t border-[var(--border)] py-2 lg:hidden">
-          <nav className="flex gap-1 overflow-x-auto">{renderNav(true)}</nav>
         </div>
       </header>
 
-      <div className="shell grid gap-6 py-5 lg:grid-cols-[230px_1fr]">
-        <aside className="hidden lg:block">
-          <div className="sticky top-24">
-            <div className="mb-2 px-3 font-mono text-xs uppercase tracking-wider text-[var(--muted-2)]">
+      <div className="shell flex gap-6 py-5">
+        <aside className="hidden w-60 shrink-0 lg:block">
+          <div className="sticky top-20 space-y-1">
+            <p className="px-3 pb-2 font-mono text-xs uppercase tracking-widest text-[var(--muted-2)]">
               Explorer
-            </div>
-            <nav className="flex flex-col gap-0.5">{renderNav(false)}</nav>
+            </p>
+            <nav className="flex flex-col">
+              {nav.map((item) => {
+                const Icon = item.icon;
+                const isActive = active === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => go(item.id)}
+                    className={`group flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition-colors ${
+                      isActive
+                        ? "bg-white/[0.06] text-[var(--text)]"
+                        : "text-[var(--muted)] hover:bg-white/[0.03] hover:text-[var(--text)]"
+                    }`}
+                  >
+                    <Icon
+                      size={15}
+                      className={isActive ? "text-[var(--accent)]" : "text-[var(--muted-2)]"}
+                    />
+                    {item.label}
+                  </button>
+                );
+              })}
+            </nav>
           </div>
         </aside>
-        <main className="min-w-0 space-y-6">{children}</main>
+
+        <main className="min-w-0 flex-1 space-y-6">{children}</main>
       </div>
+
+      <FloatingNav />
     </div>
   );
 }

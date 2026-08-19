@@ -92,14 +92,6 @@ const projects: Project[] = [
   },
 ];
 
-function Avatar() {
-  return (
-    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--accent)] font-mono text-xs font-bold text-white">
-      SM
-    </span>
-  );
-}
-
 function ProjectCard({ p }: { p: Project }) {
   const [active, setActive] = useState(0);
   const hero = p.gallery ? p.gallery[active] : p.image;
@@ -110,8 +102,8 @@ function ProjectCard({ p }: { p: Project }) {
     : "bg-[var(--gh-purple-soft)] text-[var(--gh-purple)]";
 
   return (
-    <article className="group relative h-80 overflow-hidden rounded-2xl border border-[var(--border)] transition-all duration-300 hover:border-[var(--accent)]">
-      <div className="absolute inset-0">
+    <article className="group relative h-auto overflow-hidden rounded-2xl border border-[var(--border)] transition-all duration-300 hover:border-[var(--accent)] sm:h-80">
+      <div className="relative h-52 w-full overflow-hidden sm:absolute sm:inset-0 sm:h-full">
         {hero && (
           <img
             src={hero}
@@ -124,7 +116,7 @@ function ProjectCard({ p }: { p: Project }) {
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 z-10 flex flex-wrap items-center gap-2 p-5 transition-opacity duration-300 group-hover:pointer-events-none group-hover:opacity-0">
+      <div className="absolute inset-x-0 bottom-0 z-10 hidden flex-wrap items-center gap-2 p-5 transition-opacity duration-300 group-hover:pointer-events-none group-hover:opacity-0 sm:flex">
         <h3 className="text-xl font-semibold text-white drop-shadow">{p.title}</h3>
         <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${pillClass}`}>
           {p.status}
@@ -132,32 +124,8 @@ function ProjectCard({ p }: { p: Project }) {
         <p className="w-full text-sm text-white/75">{p.subtitle}</p>
       </div>
 
-      {p.gallery && (
-        <div className="absolute bottom-4 right-4 z-10 flex gap-1.5 transition-opacity duration-300 group-hover:opacity-0">
-          {p.gallery.map((src, i) => (
-            <button
-              key={src}
-              type="button"
-              onClick={() => setActive(i)}
-              className={`h-9 w-9 overflow-hidden rounded-md border transition-colors ${
-                i === active ? "border-[var(--accent)]" : "border-white/30 hover:border-white/70"
-              }`}
-            >
-              <img
-                src={src}
-                alt={p.title}
-                onError={(e) => (e.currentTarget.style.display = "none")}
-                className="h-full w-full object-cover"
-              />
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div className="absolute inset-0 z-20 flex flex-col justify-end rounded-2xl bg-[var(--surface)]/70 p-6 opacity-0 backdrop-blur-md transition-all duration-300 translate-y-4 group-hover:translate-y-0 group-hover:opacity-100">
-        <div className="flex items-start gap-3">
-          <Avatar />
-          <div className="min-w-0 flex-1">
+      <div className="relative z-20 rounded-none bg-[var(--surface)] p-6 sm:absolute sm:inset-0 sm:z-20 sm:flex sm:flex-col sm:justify-end sm:rounded-2xl sm:bg-[var(--surface)]/70 sm:p-6 sm:opacity-0 sm:backdrop-blur-md sm:translate-y-4 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
+        <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <a
                 href={p.demoLink || p.companyLink}
@@ -233,7 +201,27 @@ function ProjectCard({ p }: { p: Project }) {
             <p className="mt-3 font-mono text-xs text-[var(--muted-2)]">
               #{p.number} opened by siddhant · {p.date}
             </p>
-          </div>
+            {p.gallery && (
+              <div className="mt-3 flex gap-1.5">
+                {p.gallery.map((src, i) => (
+                  <button
+                    key={src}
+                    type="button"
+                    onClick={() => setActive(i)}
+                    className={`h-9 w-9 overflow-hidden rounded-md border transition-colors ${
+                      i === active ? "border-[var(--accent)]" : "border-white/30 hover:border-white/70"
+                    }`}
+                  >
+                    <img
+                      src={src}
+                      alt={p.title}
+                      onError={(e) => (e.currentTarget.style.display = "none")}
+                      className="h-full w-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
         </div>
       </div>
     </article>

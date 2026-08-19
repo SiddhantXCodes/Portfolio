@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowUp } from "lucide-react";
 import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/icons";
 
 const socials = [
@@ -64,17 +63,9 @@ export default function Footer() {
 
         <div className="divider my-8" />
 
-        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <p className="text-sm text-[var(--muted-2)]">
-            © {new Date().getFullYear()} Siddhant Mishra. All rights reserved.
-          </p>
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex items-center gap-2 text-sm text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
-          >
-            Back to top <ArrowUp size={15} />
-          </button>
-        </div>
+        <p className="text-sm text-[var(--muted-2)]">
+          © {new Date().getFullYear()} Siddhant Mishra. All rights reserved.
+        </p>
       </div>
     </footer>
   );

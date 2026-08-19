@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "@/styles/globals.css";
 import ScrollProgress from "@/components/ScrollProgress";
-import BackToTop from "@/components/BackToTop";
 import RepoChrome from "@/components/RepoChrome";
 
 const geistSans = Geist({
@@ -51,7 +50,6 @@ export default function RootLayout({
         <div className="bg-ambient" aria-hidden />
         <ScrollProgress />
         <RepoChrome>{children}</RepoChrome>
-        <BackToTop />
       </body>
     </html>
   );

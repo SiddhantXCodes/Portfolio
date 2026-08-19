@@ -2,24 +2,25 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { Mail, ArrowRight, Download } from "lucide-react";
+import { Mail, ArrowDown, Download } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 
 export default function Hero() {
   return (
     <section className="relative py-0">
       <div className="shell grid w-full items-stretch gap-10 lg:grid-cols-[1.05fr_0.95fr]">
-        {/* LEFT */}
-        <div className="flex flex-col gap-5">
-          <motion.span
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="eyebrow w-fit"
-          >
-            Available for new opportunities
-          </motion.span>
+        {/* EYEBROW */}
+        <motion.span
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="eyebrow w-fit order-1 lg:col-start-1 lg:row-start-1"
+        >
+          Available for new opportunities
+        </motion.span>
 
+        {/* LEFT — Text */}
+        <div className="flex flex-col gap-5 order-3 lg:order-2 lg:col-start-1 lg:row-start-2">
           <motion.h1
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
@@ -38,7 +39,7 @@ export default function Hero() {
             Full-Stack Developer &amp; Flutter Specialist
           </motion.p>
 
-          <div className="flex flex-wrap gap-1.5">
+          <div className="flex flex-nowrap gap-1.5 overflow-x-auto">
             {[
               ["Next.js", "16", "var(--gh-green)"],
               ["React", "19", "var(--gh-green)"],
@@ -68,18 +69,18 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.26 }}
             className="flex flex-wrap gap-4 pt-1"
           >
-            <a href="#projects" className="btn btn-primary">
+            <a href="#projects" className="btn btn-primary flex-1 sm:flex-none">
               View Projects
-              <ArrowRight size={18} />
+              <ArrowDown size={18} />
             </a>
             <a
               href="/siddhant_resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-ghost"
+              className="btn btn-ghost flex-1 sm:flex-none"
             >
               <Download size={17} />
-              Résumé
+              Resume
             </a>
           </motion.div>
 
@@ -119,7 +120,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto flex w-full max-w-sm flex-col"
+          className="relative mx-auto flex w-full max-w-sm flex-col order-2 lg:order-3 lg:col-start-2 lg:row-start-1 lg:row-span-2"
         >
           <div className="card flex-1 overflow-hidden p-2">
             <div className="relative h-full min-h-[300px] overflow-hidden rounded-xl">
@@ -133,10 +134,10 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="mt-4 flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4">
+          <div className="mt-4 hidden items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4 sm:flex">
             <div>
               <p className="text-sm font-medium text-[var(--text)]">Siddhant Mishra</p>
-              <p className="font-mono text-xs text-[var(--muted-2)]">Based in Jhansi, IN</p>
+              <p className="hidden font-mono text-xs text-[var(--muted-2)] sm:block">Based in Jhansi, IN</p>
             </div>
             <span className="inline-flex items-center gap-2 text-xs text-[var(--muted)]">
               <span className="pulse-dot h-2 w-2 rounded-full bg-[var(--secondary)]" />

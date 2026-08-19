@@ -2,7 +2,7 @@
 
 A modern, responsive, and high-performance portfolio website built with **Next.js**, showcasing my projects, technical skills, internships, achievements, and professional journey as an Electronics & Communication Engineering graduate passionate about Software Development.
 
-> **Live Demo:** https://siddhantmishra.vercel.app
+> **Live Demo:** https://siddhantmishra.pages.dev
 
 ---
 
@@ -62,7 +62,7 @@ A modern, responsive, and high-performance portfolio website built with **Next.j
 
 ## Deployment
 
-- Vercel
+- Cloudflare Pages
 
 ---
 
@@ -237,7 +237,7 @@ If you like this project, consider giving it a ⭐ on GitHub.
 
 - GitHub: https://github.com/siddhantxcodes
 - LinkedIn: https://linkedin.com/in/siddhantmishrapro
-- Portfolio: https://siddhantmishra.vercel.app
+- Portfolio: https://siddhantmishra.pages.dev
 - Email: siddhantmishra.pro@gmail.com
 
 ---
@@ -263,7 +263,7 @@ Built with:
 - Next.js
 - React
 - TypeScript
-- Vercel
+- Cloudflare Pages
 - GitHub
 
 ---
