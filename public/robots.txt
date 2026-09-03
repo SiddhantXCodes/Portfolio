@@ -1,0 +1,7 @@
+# Robots.txt for siddhantmishra.pages.dev
+# https://siddhantmishra.pages.dev
+
+User-agent: *
+Allow: /
+
+Sitemap: https://siddhantmishra.pages.dev/sitemap.xml

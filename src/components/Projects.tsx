@@ -107,7 +107,7 @@ function ProjectCard({ p }: { p: Project }) {
         {hero && (
           <img
             src={hero}
-            alt={p.title}
+            alt={`${p.title} — ${p.subtitle} | Built by Siddhant Mishra`}
             onError={(e) => (e.currentTarget.style.display = "none")}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
@@ -214,7 +214,7 @@ function ProjectCard({ p }: { p: Project }) {
                   >
                     <img
                       src={src}
-                      alt={p.title}
+                      alt={`${p.title} screenshot ${i + 1}`}
                       onError={(e) => (e.currentTarget.style.display = "none")}
                       className="h-full w-full object-cover"
                     />

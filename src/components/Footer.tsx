@@ -5,7 +5,7 @@ import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/icons";
 const socials = [
   { icon: GithubIcon, label: "GitHub", href: "https://github.com/SiddhantXCodes" },
   { icon: LinkedinIcon, label: "LinkedIn", href: "https://www.linkedin.com/in/siddhantmishrapro/" },
-  { icon: TwitterIcon, label: "Twitter", href: "https://twitter.com" },
+  { icon: TwitterIcon, label: "Twitter", href: "https://x.com/SiddhantXCodes" },
 ];
 
 export default function Footer() {

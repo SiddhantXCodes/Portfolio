@@ -105,7 +105,7 @@ export default function About() {
               <span className="icon-tile">
                 <f.icon size={20} />
               </span>
-              <h4 className="mt-4 font-semibold text-[var(--text)]">{f.title}</h4>
+              <h3 className="mt-4 font-semibold text-[var(--text)]">{f.title}</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
                 {f.desc}
               </p>
@@ -128,7 +128,7 @@ export default function About() {
             <div className="space-y-4">
               {experience.map((e) => (
                 <div key={e.org} className="border-l border-[var(--border-strong)] pl-4">
-                  <p className="font-medium text-[var(--text)]">{e.org}</p>
+                  <h3 className="font-semibold text-[var(--text)]">{e.org}</h3>
                   <p className="text-sm text-[var(--muted)]">{e.role}</p>
                   <p className="mt-0.5 font-mono text-xs text-[var(--muted-2)]">{e.period}</p>
                 </div>
@@ -144,7 +144,7 @@ export default function About() {
             <div className="space-y-4">
               {education.map((e) => (
                 <div key={e.school} className="border-l border-[var(--border-strong)] pl-4">
-                  <p className="font-medium text-[var(--text)]">{e.school}</p>
+                  <h3 className="font-semibold text-[var(--text)]">{e.school}</h3>
                   <p className="text-sm text-[var(--muted)]">{e.degree}</p>
                   <p className="mt-0.5 font-mono text-xs text-[var(--muted-2)]">{e.period}</p>
                 </div>

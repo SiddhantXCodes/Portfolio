@@ -97,8 +97,8 @@ export default function Hero() {
             <div className="flex gap-2">
               {[
                 { icon: GithubIcon, href: "https://github.com/SiddhantXCodes", label: "GitHub" },
-                { icon: LinkedinIcon, href: "https://linkedin.com", label: "LinkedIn" },
-                { icon: Mail, href: "mailto:siddhant@email.com", label: "Email" },
+                { icon: LinkedinIcon, href: "https://www.linkedin.com/in/siddhantmishrapro/", label: "LinkedIn" },
+                { icon: Mail, href: "mailto:siddhantmishra.pro@gmail.com", label: "Email" },
               ].map(({ icon: Icon, href, label }) => (
                 <a
                   key={label}
@@ -126,7 +126,7 @@ export default function Hero() {
             <div className="relative h-full min-h-[300px] overflow-hidden rounded-xl">
               <Image
                 src="/profile.jpg"
-                alt="Siddhant Mishra"
+                alt="Siddhant Mishra — Full-Stack Developer and Flutter Specialist based in Jhansi, India"
                 fill
                 priority
                 className="object-cover"
