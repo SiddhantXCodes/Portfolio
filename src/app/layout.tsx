@@ -27,7 +27,11 @@ export const metadata: Metadata = {
     "Smart India Hackathon Winner",
     "Portfolio",
   ],
+  
   authors: [{ name: "Siddhant Mishra" }],
+    verification: {
+    google: "KkiWh8_JgSmy4h8_af45wgNgn4I-8oubuGZK1M9Av7E",
+  },
   openGraph: {
     title: "Siddhant Mishra — Full-Stack Developer",
     description:
