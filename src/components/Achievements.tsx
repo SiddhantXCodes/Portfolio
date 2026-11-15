@@ -29,7 +29,7 @@ export default function Achievements() {
           subtitle="Moments where the work spoke for itself — across hackathons, internships and shipped products."
         />
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-6">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-6">
           {top.map((item, i) => (
             <motion.div
               key={item.title}
@@ -37,7 +37,7 @@ export default function Achievements() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: i * 0.08 }}
-              className="card card-hover p-7 lg:col-span-3"
+              className="card card-hover p-6 lg:col-span-3 sm:p-7"
             >
               <span className="icon-tile">
                 <item.icon size={20} />

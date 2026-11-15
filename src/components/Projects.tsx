@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ExternalLink, GitPullRequest, Store } from "lucide-react";
-import { GithubIcon } from "@/components/icons";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { PlayStoreIcon } from "@/components/icons";
 
 type Project = {
   number: number;
@@ -15,7 +16,6 @@ type Project = {
   description: string;
   tech: string[];
   demoLink: string;
-  codeLink: string;
   image?: string;
   gallery?: string[];
   company?: string;
@@ -26,21 +26,45 @@ type Project = {
 const projects: Project[] = [
   {
     number: 1,
-    title: "OASIS-G",
-    subtitle: "GIS water-visualization platform",
+    title: "SpeedMathsPro",
+    subtitle: "Speed maths & exam practice app",
     phase: "live",
-    status: "Shipped",
-    branch: "feature/oasis-g",
-    date: "Jan 2024",
+    status: "Live on Play Store",
+    branch: "feature/speedmaths",
+    date: "2025",
     description:
-      "Interactive GIS platform for isotopic and groundwater analysis with advanced mapping and analytics, built during my CGWB internship.",
-    tech: ["React", "Firebase", "Leaflet", "GIS"],
-    demoLink: "https://cgwb.gov.in/",
-    codeLink: "",
-    image: "/projects/oasis.png",
+      "Cross-platform app for speed mathematics and competitive exam preparation, with timed practice sets, a live exam mode and offline-first content.",
+    tech: ["Flutter", "Firebase", "Dart", "REST API"],
+    demoLink: "https://play.google.com/store/apps/details?id=com.speedmathspro",
+    storeLink: "https://play.google.com/store/apps/details?id=com.speedmathspro",
+    image: "/projects/speedmathspro_wide.webp",
+    company: "Dunitelabs",
+    companyLink: "https://dunitelabs.pages.dev/",
   },
   {
     number: 2,
+    title: "Guava Music",
+    subtitle: "Offline music player for Android",
+    phase: "live",
+    status: "Live on Play Store",
+    branch: "feature/guava",
+    date: "2025",
+    description:
+      "A clean, offline-first Android music player that turns your own library into a Spotify-like experience — auto thumbnails and metadata, playlists and recommendations.",
+    tech: ["Kotlin", "Jetpack", "ExoPlayer", "Room"],
+    demoLink: "https://play.google.com/store/apps/details?id=com.guava.music",
+    storeLink: "https://play.google.com/store/apps/details?id=com.guava.music",
+    image: "/projects/Guava_music_3.webp",
+    gallery: [
+      "/projects/Guava_music_3.webp",
+      "/projects/guava_music_2.webp",
+      "/projects/gauva_music_1.webp",
+    ],
+    company: "Dunitelabs",
+    companyLink: "https://dunitelabs.pages.dev/",
+  },
+  {
+    number: 3,
     title: "GovtJobsNotice",
     subtitle: "Government jobs & exam portal",
     phase: "live",
@@ -48,104 +72,144 @@ const projects: Project[] = [
     branch: "feature/govtjobs",
     date: "2025",
     description:
-      "SEO-optimized portal delivering the latest government job updates, exam notifications, admit cards and results.",
+      "SEO-optimised portal delivering the latest government job updates, exam notifications, admit cards and results — fully automated end to end.",
     tech: ["Astro", "Tailwind", "TypeScript", "SEO"],
     demoLink: "https://govtjobsnotice.com/",
-    codeLink: "https://github.com/siddhantxcodes/govtjobsnotice",
-    image: "/projects/govtjobsnotice.png",
+    image: "/projects/govtjobsnotice.webp",
     company: "Dunitelabs",
-    companyLink: "https://github.com/dunitelabs"
-  },
-  {
-    number: 3,
-    title: "SpeedMathsPro",
-    subtitle: "Flutter learning platform",
-    phase: "building",
-    status: "Closed Testing",
-    branch: "feature/speedmaths",
-    date: "2025",
-    description:
-      "Cross-platform app for speed mathematics and competitive exam preparation with offline-first content.",
-    tech: ["Flutter", "Firebase", "Dart", "REST API"],
-    demoLink: "https://play.google.com/speedmathspro",
-    codeLink: "https://github.com/SiddhantXCodes/speedMathsPro-flutter-app",
-    image: "/projects/speedmathspro_wide.png",
-    company: "Dunitelabs",
-    companyLink: "https://github.com/dunitelabs",
+    companyLink: "https://dunitelabs.pages.dev/",
   },
   {
     number: 4,
-    title: "Gauva Music Player",
-    subtitle: "Music player for Android",
-    phase: "building",
-    status: "Final Phase",
-    branch: "feature/gauva",
-    date: "2025",
+    title: "OASIS-G",
+    subtitle: "GIS water-visualization platform",
+    phase: "live",
+    status: "Shipped · CGWB",
+    branch: "feature/oasis-g",
+    date: "Jan 2024",
     description:
-      "A clean, offline-first music player for Android — currently in its final phase before release under Dunitelabs.",
-    tech: ["Kotlin", "Android", "ExoPlayer", "Jetpack"],
-    demoLink: "",
-    codeLink: "",
-    image: "/projects/Guava_music_3.png",
-    company: "Dunitelabs",
-    companyLink: "https://github.com/dunitelabs",
+      "Interactive GIS platform for isotopic and groundwater analysis with advanced mapping and analytics, built during my CGWB internship.",
+    tech: ["React", "Firebase", "Leaflet", "GIS"],
+    demoLink: "https://cgwb.gov.in/",
+    image: "/projects/oasis.webp",
   },
 ];
 
-function ProjectCard({ p }: { p: Project }) {
-  const [active, setActive] = useState(0);
-  const hero = p.gallery ? p.gallery[active] : p.image;
-  const live = p.phase === "live";
+const pillClass = (live: boolean) =>
+  live
+    ? "bg-[var(--gh-open-soft)] text-[var(--gh-open)] ring-1 ring-inset ring-[var(--gh-open)]/30"
+    : "bg-[var(--gh-purple-soft)] text-[var(--gh-purple)] ring-1 ring-inset ring-[var(--gh-purple)]/30";
 
-  const pillClass = live
-    ? "bg-[var(--gh-open-soft)] text-[var(--gh-open)]"
-    : "bg-[var(--gh-purple-soft)] text-[var(--gh-purple)]";
+function ProjectCard({ p, index }: { p: Project; index: number }) {
+  const [active, setActive] = useState(0);
+  const images = p.gallery ?? (p.image ? [p.image] : []);
+  const hero = images[active] ?? p.image;
+  const live = p.phase === "live";
+  const primaryLink = p.storeLink || p.demoLink;
 
   return (
-    <article className="group relative h-auto overflow-hidden rounded-2xl border border-[var(--border)] transition-all duration-300 hover:border-[var(--accent)] sm:h-80">
-      <div className="relative h-52 w-full overflow-hidden sm:absolute sm:inset-0 sm:h-full">
+    <motion.article
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.5, ease: "easeOut", delay: index * 0.07 }}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent-line)] hover:shadow-[0_18px_40px_rgba(0,0,0,0.45)]"
+    >
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[var(--surface-2)]">
         {hero && (
           <img
+            key={hero}
             src={hero}
             alt={`${p.title} — ${p.subtitle} | Built by Siddhant Mishra`}
+            loading="lazy"
+            decoding="async"
             onError={(e) => (e.currentTarget.style.display = "none")}
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-br from-[var(--gh-green)] via-[var(--gh-green)]/30 to-[var(--gh-purple)] mix-blend-overlay" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-      </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
 
-      <div className="absolute inset-x-0 bottom-0 z-10 hidden flex-wrap items-center gap-2 p-5 transition-opacity duration-300 group-hover:pointer-events-none group-hover:opacity-0 sm:flex">
-        <h3 className="text-xl font-semibold text-white drop-shadow">{p.title}</h3>
-        <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${pillClass}`}>
-          {p.status}
-        </span>
-        <p className="w-full text-sm text-white/75">{p.subtitle}</p>
-      </div>
+        <div className="absolute inset-x-4 top-4 flex items-start justify-between gap-3">
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full bg-[var(--surface)]/85 px-2.5 py-1 text-[11px] font-medium backdrop-blur ${pillClass(
+              live
+            )}`}
+          >
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                live ? "bg-[var(--gh-open)] pulse-dot" : "bg-[var(--gh-purple)]"
+              }`}
+            />
+            {p.status}
+          </span>
+          <span className="rounded-full bg-black/45 px-2.5 py-1 font-mono text-[11px] text-white/80 backdrop-blur">
+            {p.date}
+          </span>
+        </div>
 
-      <div className="relative z-20 rounded-none bg-[var(--surface)] p-6 sm:absolute sm:inset-0 sm:z-20 sm:flex sm:flex-col sm:justify-end sm:rounded-2xl sm:bg-[var(--surface)]/70 sm:p-6 sm:opacity-0 sm:backdrop-blur-md sm:translate-y-4 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
-        <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <a
-                href={p.demoLink || p.companyLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-lg font-semibold text-[var(--text)] hover:text-[var(--accent)]"
+        {images.length > 1 && (
+          <div className="absolute bottom-3 right-4 flex gap-1.5">
+            {images.map((src, i) => (
+              <button
+                key={src}
+                type="button"
+                aria-label={`Show ${p.title} screenshot ${i + 1}`}
+                onClick={() => setActive(i)}
+                className={`h-9 w-12 overflow-hidden rounded-md border transition-all ${
+                  i === active
+                    ? "border-[var(--accent)] opacity-100"
+                    : "border-white/25 opacity-60 hover:opacity-100"
+                }`}
               >
-                {p.title}
-              </a>
-              <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${pillClass}`}>
-                {p.status}
-              </span>
-            </div>
-            <p className="mt-1 text-sm text-[var(--muted)]">{p.subtitle}</p>
-            <p className="mt-1 font-mono text-xs text-[var(--muted-2)]">
-              main ← {p.branch}
-            </p>
+                <img src={src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="text-lg font-semibold leading-snug text-[var(--text)]">
+              {p.title}
+            </h3>
+            <p className="mt-0.5 text-sm text-[var(--muted)]">{p.subtitle}</p>
+          </div>
+          <span className="shrink-0 font-mono text-xs text-[var(--muted-2)]">
+            #{String(p.number).padStart(2, "0")}
+          </span>
+        </div>
+
+        <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+          {p.description}
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {p.tech.map((t) => (
+            <span key={t} className="chip">
+              {t}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-4">
+          {primaryLink && (
+            <a
+              href={primaryLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="gh-btn-green w-full justify-center sm:w-auto"
+            >
+              {p.storeLink ? <PlayStoreIcon size={14} /> : <ArrowUpRight size={14} />}
+              {p.storeLink ? "Get it on Play Store" : "Visit site"}
+            </a>
+          )}
+          <span className="ml-auto flex items-center gap-2 font-mono text-[11px] text-[var(--muted-2)]">
+            <span className="hidden sm:inline">main ← {p.branch}</span>
             {p.company && (
-              <p className="mt-1 text-xs text-[var(--muted-2)]">
-                by{" "}
+              <>
+                <span className="hidden sm:inline">·</span>
                 <a
                   href={p.companyLink}
                   target="_blank"
@@ -154,77 +218,12 @@ function ProjectCard({ p }: { p: Project }) {
                 >
                   {p.company}
                 </a>
-              </p>
+              </>
             )}
-            <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-              {p.description}
-            </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              {p.tech.map((t) => (
-                <span key={t} className="chip">
-                  {t}
-                </span>
-              ))}
-              <span className="ml-auto flex gap-2">
-                {p.demoLink && (
-                  <a
-                    href={p.demoLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[var(--text)] backdrop-blur transition-colors hover:border-[var(--accent)]"
-                  >
-                    <ExternalLink size={13} /> Live
-                  </a>
-                )}
-                {p.storeLink && (
-                  <a
-                    href={p.storeLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[var(--text)] backdrop-blur transition-colors hover:border-[var(--accent)]"
-                  >
-                    <Store size={13} /> Store
-                  </a>
-                )}
-                {p.codeLink && (
-                  <a
-                    href={p.codeLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-[var(--text)] backdrop-blur transition-colors hover:border-[var(--accent)]"
-                  >
-                    <GithubIcon size={13} /> Code
-                  </a>
-                )}
-              </span>
-            </div>
-            <p className="mt-3 font-mono text-xs text-[var(--muted-2)]">
-              #{p.number} opened by siddhant · {p.date}
-            </p>
-            {p.gallery && (
-              <div className="mt-3 flex gap-1.5">
-                {p.gallery.map((src, i) => (
-                  <button
-                    key={src}
-                    type="button"
-                    onClick={() => setActive(i)}
-                    className={`h-9 w-9 overflow-hidden rounded-md border transition-colors ${
-                      i === active ? "border-[var(--accent)]" : "border-white/30 hover:border-white/70"
-                    }`}
-                  >
-                    <img
-                      src={src}
-                      alt={`${p.title} screenshot ${i + 1}`}
-                      onError={(e) => (e.currentTarget.style.display = "none")}
-                      className="h-full w-full object-cover"
-                    />
-                  </button>
-                ))}
-              </div>
-            )}
+          </span>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }
 
@@ -244,20 +243,27 @@ export default function Projects() {
 
   return (
     <div className="shell">
-      <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-semibold text-[var(--text)]">Projects</h2>
-        <span className="font-mono text-sm text-[var(--muted-2)]">{projects.length} total</span>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 className="text-2xl font-semibold text-[var(--text)]">Projects</h2>
+          <p className="mt-1 text-sm text-[var(--muted)]">
+            Apps and platforms I&apos;ve designed, built and shipped.
+          </p>
+        </div>
+        <span className="font-mono text-sm text-[var(--muted-2)]">
+          {liveCount} live · {buildingCount} building
+        </span>
       </div>
 
-      <div className="mt-3 flex gap-1 border-b border-[var(--border)]">
+      <div className="mt-5 flex w-full gap-1 rounded-full border border-[var(--border)] bg-[var(--surface-2)] p-1 sm:inline-flex sm:w-auto">
         {tabs.map((t) => (
           <button
             key={t.key}
             onClick={() => setFilter(t.key)}
-            className={`-mb-px border-b-2 px-3 py-2 text-sm transition-colors ${
+            className={`flex-1 whitespace-nowrap rounded-full px-3.5 py-2 text-sm transition-colors sm:flex-none sm:py-1.5 py-2.5 ${
               filter === t.key
-                ? "border-[var(--accent)] text-[var(--text)]"
-                : "border-transparent text-[var(--muted)] hover:text-[var(--text)]"
+                ? "bg-[var(--accent-soft)] text-[var(--text)] ring-1 ring-inset ring-[var(--accent-line)]"
+                : "text-[var(--muted)] hover:text-[var(--text)]"
             }`}
           >
             {t.label}
@@ -265,9 +271,9 @@ export default function Projects() {
         ))}
       </div>
 
-      <div className="mt-6 space-y-6">
-        {visible.map((p) => (
-          <ProjectCard key={p.number} p={p} />
+      <div className="mt-6 grid gap-5 sm:grid-cols-2 sm:gap-6">
+        {visible.map((p, i) => (
+          <ProjectCard key={p.number} p={p} index={i} />
         ))}
       </div>
     </div>

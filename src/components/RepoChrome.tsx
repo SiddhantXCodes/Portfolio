@@ -3,17 +3,9 @@
 import { useEffect, useState } from "react";
 import { GithubIcon } from "@/components/icons";
 import FloatingNav from "@/components/FloatingNav";
-import {
-  Star,
-  GitFork,
-  GitBranch,
-  Eye,
-  Download,
-  FileText,
-  Clock,
-  FolderGit2,
-} from "lucide-react";
+import { GitBranch, Download, FileText, Clock, FolderGit2 } from "lucide-react";
 import { type ReactNode } from "react";
+import RepoStats from "@/components/RepoStats";
 
 const nav = [
   { id: "readme", label: "Home", icon: FileText },
@@ -53,15 +45,18 @@ export default function RepoChrome({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--background)]/85 backdrop-blur">
-        <div className="shell flex h-14 items-center gap-3">
-          <GithubIcon size={18} className="text-[var(--text)]" />
-          <a href="#readme" className="text-sm text-[var(--muted)] hover:text-[var(--accent)]">
-            siddhant
-          </a>
-          <span className="text-[var(--muted-2)]">/</span>
+        <div className="shell flex h-14 items-center gap-2 sm:gap-3">
+          <GithubIcon size={18} className="shrink-0 text-[var(--text)]" />
           <a
             href="#readme"
-            className="text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)]"
+            className="hidden shrink-0 text-sm text-[var(--muted)] hover:text-[var(--accent)] sm:inline"
+          >
+            siddhant
+          </a>
+          <span className="hidden text-[var(--muted-2)] sm:inline">/</span>
+          <a
+            href="#readme"
+            className="truncate text-sm font-semibold text-[var(--text)] hover:text-[var(--accent)]"
           >
             portfolio
           </a>
@@ -72,23 +67,15 @@ export default function RepoChrome({ children }: { children: ReactNode }) {
             <GitBranch size={13} /> main
           </span>
 
-          <div className="ml-auto flex items-center gap-2">
-            <button className="gh-btn-ghost hidden sm:inline-flex">
-              <Eye size={14} /> Watch <b className="ml-1 text-[var(--text)]">12</b>
-            </button>
-            <button className="gh-btn-ghost hidden md:inline-flex">
-              <GitFork size={14} /> Fork <b className="ml-1 text-[var(--text)]">12</b>
-            </button>
-            <button className="gh-btn-ghost hidden sm:inline-flex">
-              <Star size={14} /> Star <b className="ml-1 text-[var(--text)]">48</b>
-            </button>
+          <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <RepoStats />
             <a
               href="/siddhant_resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="gh-btn-green inline-flex"
             >
-              <Download size={14} /> Resume
+              <Download size={14} className="hidden sm:block" /> Resume
             </a>
           </div>
         </div>

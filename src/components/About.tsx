@@ -70,15 +70,15 @@ export default function About() {
           <p className="text-lg leading-relaxed text-[var(--muted)]">
             I&apos;m also the founder of{" "}
             <a
-              href="https://github.com/dunitelabs"
+              href="https://dunitelabs.pages.dev/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-[var(--text)] underline-offset-2 hover:underline"
             >
               Dunitelabs
             </a>{" "}
-            — the product studio behind GovtJobsNotice (live), SpeedMathsPro
-            (closed testing) and Gauva Music Player (final phase), available on the{" "}
+            — the product studio behind GovtJobsNotice, SpeedMathsPro and Guava
+            Music, all available on the{" "}
             <a
               href="https://play.google.com/store/apps/dev?id=7734716839438232531&hl=en_IN"
               target="_blank"

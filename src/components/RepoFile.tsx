@@ -20,7 +20,7 @@ export default function RepoFile({
       aria-label={path}
       className="scroll-mt-28 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]"
     >
-      <div className="flex items-center gap-2 border-b border-[var(--border)] bg-[var(--surface-2)] px-6 py-2.5 font-mono text-xs">
+      <div className="flex items-center gap-2 border-b border-[var(--border)] bg-[var(--surface-2)] px-4 py-2.5 font-mono text-xs sm:px-6">
         <Icon size={14} className="shrink-0 text-[var(--accent)]" />
         <span className="truncate">
           <span className="text-[var(--muted-2)]">portfolio</span>
@@ -33,7 +33,7 @@ export default function RepoFile({
           <span>History</span>
         </span>
       </div>
-      <div className="px-0 py-5">{children}</div>
+      <div className="px-0 py-4 sm:py-5">{children}</div>
     </section>
   );
 }

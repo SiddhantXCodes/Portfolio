@@ -4,11 +4,19 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { Mail, ArrowDown, Download } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
+import { PROJECT_VERSIONS } from "@/lib/project-versions";
+
+const badges = [
+  ["Next.js", PROJECT_VERSIONS.next, "var(--gh-green)"],
+  ["React", PROJECT_VERSIONS.react, "var(--gh-green)"],
+  ["TypeScript", PROJECT_VERSIONS.typescript, "#3178c6"],
+  ["License", PROJECT_VERSIONS.license, "var(--muted-2)"],
+] as const;
 
 export default function Hero() {
   return (
     <section className="relative py-0">
-      <div className="shell grid w-full items-stretch gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="shell grid w-full items-stretch gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
         {/* EYEBROW */}
         <motion.span
           initial={{ opacity: 0, y: 16 }}
@@ -20,7 +28,7 @@ export default function Hero() {
         </motion.span>
 
         {/* LEFT — Text */}
-        <div className="flex flex-col gap-5 order-3 lg:order-2 lg:col-start-1 lg:row-start-2">
+        <div className="order-2 flex flex-col gap-5 lg:col-start-1 lg:row-start-2">
           <motion.h1
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
@@ -39,13 +47,8 @@ export default function Hero() {
             Full-Stack Developer &amp; Flutter Specialist
           </motion.p>
 
-          <div className="flex flex-nowrap gap-1.5 overflow-x-auto">
-            {[
-              ["Next.js", "16", "var(--gh-green)"],
-              ["React", "19", "var(--gh-green)"],
-              ["TypeScript", "✓", "#3178c6"],
-              ["License", "MIT", "var(--muted-2)"],
-            ].map(([l, v, c]) => (
+          <div className="flex flex-wrap gap-1.5">
+            {badges.map(([l, v, c]) => (
               <span key={l} className="inline-flex overflow-hidden rounded text-[0.62rem] font-mono">
                 <span className="bg-[#30363d] px-1.5 py-0.5 text-[var(--muted)]">{l}</span>
                 <span className="px-1.5 py-0.5 text-white" style={{ background: c }}>{v}</span>
@@ -120,15 +123,16 @@ export default function Hero() {
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto flex w-full max-w-sm flex-col order-2 lg:order-3 lg:col-start-2 lg:row-start-1 lg:row-span-2"
+          className="relative order-3 mx-auto flex w-full max-w-sm flex-col lg:col-start-2 lg:row-start-1 lg:row-span-2"
         >
           <div className="card flex-1 overflow-hidden p-2">
-            <div className="relative h-full min-h-[300px] overflow-hidden rounded-xl">
+            <div className="relative h-full min-h-[260px] overflow-hidden rounded-xl sm:min-h-[300px]">
               <Image
-                src="/profile.jpg"
+                src="/profile.webp"
                 alt="Siddhant Mishra — Full-Stack Developer and Flutter Specialist based in Jhansi, India"
                 fill
                 priority
+                sizes="(max-width: 1024px) 92vw, 380px"
                 className="object-cover"
               />
             </div>

@@ -21,7 +21,7 @@ export default function Stats() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.6, delay: i * 0.08 }}
-            className="group flex flex-col items-center gap-3 px-6 py-8 text-center"
+            className="group flex flex-col items-center gap-3 px-4 py-6 text-center sm:px-6 sm:py-8"
           >
             <span className="icon-tile transition-colors group-hover:bg-[var(--accent-soft)]">
               <item.icon size={20} />

@@ -54,7 +54,7 @@ export default function FloatingNav() {
         <div className="fixed inset-0 z-40 lg:hidden" onClick={() => setOpen(false)} aria-hidden="true" />
       )}
 
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3 lg:hidden">
+      <div className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-4 z-50 flex flex-col items-end gap-3 sm:right-5 lg:hidden">
         {open && (
           <div className="w-56 origin-bottom-right animate-[menuIn_0.18s_ease] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl shadow-black/50">
             <div className="border-b border-[var(--border)] px-4 py-3 font-mono text-xs uppercase tracking-wider text-[var(--muted-2)]">
@@ -89,7 +89,7 @@ export default function FloatingNav() {
         <button
           onClick={() => setOpen((o) => !o)}
           aria-label="Toggle menu"
-          className="grid h-14 w-14 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg shadow-[var(--accent)]/30 transition-transform hover:scale-105 active:scale-95"
+          className="grid h-13 w-13 place-items-center rounded-full bg-[var(--accent)] text-white shadow-lg shadow-[var(--accent)]/30 transition-transform hover:scale-105 active:scale-95 sm:h-14 sm:w-14"
         >
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>

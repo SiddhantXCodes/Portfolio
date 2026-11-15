@@ -9,7 +9,7 @@ const contacts = [
   { icon: Mail, label: "Email", value: "siddhantmishra.pro@gmail.com", href: "mailto:siddhantmishra.pro@gmail.com" },
   { icon: GithubIcon, label: "GitHub", value: "SiddhantXCodes", href: "https://github.com/SiddhantXCodes" },
   { icon: LinkedinIcon, label: "LinkedIn", value: "siddhant", href: "https://www.linkedin.com/in/siddhantmishrapro/" },
-  { icon: Building2, label: "Company", value: "Dunitelabs", href: "https://github.com/dunitelabs" },
+  { icon: Building2, label: "Company", value: "Dunitelabs", href: "https://dunitelabs.pages.dev/" },
   { icon: MapPin, label: "Location", value: "UP, India", href: "#" },
 ];
 
@@ -45,13 +45,13 @@ export default function Contact() {
           subtitle="Have a role, a project, or just an idea? I'd love to hear about it."
         />
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
           <motion.div
-            initial={{ opacity: 0, x: -28 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.7 }}
-            className="flex flex-col gap-4"
+            className="flex min-w-0 flex-col gap-4"
           >
             {contacts.map(({ icon: Icon, label, value, href }) => (
               <a
@@ -59,14 +59,14 @@ export default function Contact() {
                 href={href}
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="group flex items-center gap-4 rounded-2xl border border-[var(--border)] bg-white/[0.02] p-4 transition-colors hover:border-[var(--accent)]"
+                className="group flex min-w-0 items-center gap-3 rounded-2xl border border-[var(--border)] bg-white/[0.02] p-4 transition-colors hover:border-[var(--accent)] sm:gap-4"
               >
-                <span className="icon-tile h-11 w-11">
+                <span className="icon-tile h-11 w-11 shrink-0">
                   <Icon size={18} />
                 </span>
                 <div className="min-w-0">
                   <p className="text-xs uppercase tracking-wide text-[var(--muted-2)]">{label}</p>
-                  <p className="truncate font-medium text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
+                  <p className="truncate text-sm font-medium text-[var(--text)] transition-colors group-hover:text-[var(--accent)] sm:text-base">
                     {value}
                   </p>
                 </div>
@@ -77,11 +77,11 @@ export default function Contact() {
 
           <motion.form
             onSubmit={handleSubmit}
-            initial={{ opacity: 0, x: 28 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.7 }}
-            className="card flex flex-col gap-4 p-7"
+            transition={{ duration: 0.7, delay: 0.08 }}
+            className="card flex min-w-0 flex-col gap-4 p-5 sm:p-7"
           >
             <h3 className="text-xl font-bold text-[var(--text)]">Send a message</h3>
          
@@ -89,27 +89,27 @@ export default function Contact() {
                 name="name"
                 required
                 placeholder="Your name"
-                className="rounded-xl border border-[var(--border)] bg-white/[0.03] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--muted-2)] outline-none transition-colors focus:border-[var(--primary)]"
+                className="w-full min-w-0 rounded-xl border border-[var(--border)] bg-white/[0.03] px-4 py-3 text-base text-[var(--text)] placeholder:text-[var(--muted-2)] outline-none transition-colors focus:border-[var(--primary)] sm:text-sm"
               />
               <input
                 name="email"
                 type="email"
                 required
                 placeholder="Your email"
-                className="rounded-xl border border-[var(--border)] bg-white/[0.03] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--muted-2)] outline-none transition-colors focus:border-[var(--primary)]"
+                className="w-full min-w-0 rounded-xl border border-[var(--border)] bg-white/[0.03] px-4 py-3 text-base text-[var(--text)] placeholder:text-[var(--muted-2)] outline-none transition-colors focus:border-[var(--primary)] sm:text-sm"
               />
            
             <input
               name="subject"
               placeholder="Subject"
-              className="rounded-xl border border-[var(--border)] bg-white/[0.03] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--muted-2)] outline-none transition-colors focus:border-[var(--primary)]"
+              className="w-full min-w-0 rounded-xl border border-[var(--border)] bg-white/[0.03] px-4 py-3 text-base text-[var(--text)] placeholder:text-[var(--muted-2)] outline-none transition-colors focus:border-[var(--primary)] sm:text-sm"
             />
             <textarea
               name="message"
               required
               rows={5}
               placeholder="Tell me about your project or role..."
-              className="resize-none rounded-xl border border-[var(--border)] bg-white/[0.03] px-4 py-3 text-sm text-[var(--text)] placeholder:text-[var(--muted-2)] outline-none transition-colors focus:border-[var(--primary)]"
+              className="w-full min-w-0 resize-none rounded-xl border border-[var(--border)] bg-white/[0.03] px-4 py-3 text-base text-[var(--text)] placeholder:text-[var(--muted-2)] outline-none transition-colors focus:border-[var(--primary)] sm:text-sm"
             />
             <button type="submit" className="btn btn-primary mt-1 w-full justify-center">
               <Send size={17} /> Send Message

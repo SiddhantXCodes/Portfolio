@@ -11,7 +11,7 @@ const socials = [
 export default function Footer() {
   return (
     <footer className="border-t border-[var(--border)] bg-[var(--background)]">
-      <div className="shell py-10">
+      <div className="shell py-10 pb-28 lg:pb-10">
         <div className="grid gap-8 md:grid-cols-[1.4fr_1fr]">
           <div>
             <a href="#readme" className="flex items-center gap-2.5">
