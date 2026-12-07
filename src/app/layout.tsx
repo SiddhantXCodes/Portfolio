@@ -1,17 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import "@/styles/globals.css";
-import ScrollProgress from "@/components/ScrollProgress";
-import RepoChrome from "@/components/RepoChrome";
+import Reveal from "@/components/overprint/Reveal";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 const SITE_URL = "https://siddhantmishra.pages.dev";
@@ -41,7 +48,7 @@ export const metadata: Metadata = {
     "SiddhantXCodes",
     "Portfolio",
     "Software Engineer Jhansi",
-    "Full Stack Developer Uttar Pradesh",
+    "Full Stack Developer India",
     "Government Technology Solutions",
     "GIS Developer",
     "React Next.js Portfolio",
@@ -97,8 +104,15 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: "/favicon.ico",
   },
+  manifest: "/manifest.webmanifest",
 };
 
 const jsonLd = {
@@ -110,7 +124,7 @@ const jsonLd = {
   jobTitle: "Full-Stack Developer & Flutter Specialist",
   description:
     "Full-Stack Developer & Flutter specialist building scalable web apps, mobile products, and government technology solutions. Smart India Hackathon National Winner.",
-  email: "siddhantmishra.pro@gmail.com",
+  email: "siddhantmishra@dunitelabs.com",
   sameAs: [
     "https://github.com/SiddhantXCodes",
     "https://www.linkedin.com/in/siddhantmishrapro/",
@@ -118,7 +132,6 @@ const jsonLd = {
   address: {
     "@type": "PostalAddress",
     addressLocality: "Jhansi",
-    addressRegion: "Uttar Pradesh",
     addressCountry: "IN",
   },
   alumniOf: {
@@ -150,18 +163,23 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+      className={`${bricolage.variable} ${inter.variable} ${jetbrains.variable}`}
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js')",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body>
-        <div className="bg-ambient" aria-hidden />
-        <ScrollProgress />
-        <RepoChrome>{children}</RepoChrome>
+        <Reveal />
+        {children}
       </body>
     </html>
   );
